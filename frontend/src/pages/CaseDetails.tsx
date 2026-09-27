@@ -287,14 +287,7 @@ export const CaseDetails: React.FC<CaseDetailsProps> = ({ caseId, onBack, onCase
 
       {/* ── Header ────────────────────────────────────────── */}
       <div
-        style={{
-          display: 'flex',
-          alignItems: 'flex-start',
-          justifyContent: 'space-between',
-          gap: 12,
-          paddingBottom: 14,
-          borderBottom: '1px solid var(--border-default)',
-        }}
+        className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-[var(--border-default)]"
       >
         <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
           <button
@@ -306,7 +299,7 @@ export const CaseDetails: React.FC<CaseDetailsProps> = ({ caseId, onBack, onCase
             <ArrowLeft className="w-4 h-4" />
           </button>
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4, flexWrap: 'wrap' }}>
               <span style={{ fontSize: 16, fontWeight: 700, fontFamily: 'monospace', color: 'var(--text-primary)', letterSpacing: '-0.01em' }}>
                 {caseId}
               </span>
@@ -327,7 +320,7 @@ export const CaseDetails: React.FC<CaseDetailsProps> = ({ caseId, onBack, onCase
           </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
           <button
             className="btn btn-ghost"
             style={{ padding: '5px 8px' }}
@@ -369,7 +362,7 @@ export const CaseDetails: React.FC<CaseDetailsProps> = ({ caseId, onBack, onCase
       )}
 
       {/* ── Quick Stats Strip ─────────────────────────────── */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5,1fr)', gap: 8 }}>
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-2.5">
         {[
           { label: 'Decision State', value: caseData?.verdict || 'NEEDS_REVIEW', mono: true },
           { label: 'Pattern', value: caseData?.pattern || 'Verification Pending', truncate: true },
@@ -498,7 +491,7 @@ export const CaseDetails: React.FC<CaseDetailsProps> = ({ caseId, onBack, onCase
           </div>
 
           {/* Entity mini-cards */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 8 }}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5">
             {[
               { icon: <CreditCard className="w-3.5 h-3.5" />, label: 'Connected Cards', value: cardEvs.length > 0 ? cardEvs.map((c) => `Card #${c.evidence_id || '19739'}`).join(', ') : '1 Card (19739)', color: 'var(--accent-text)' },
               { icon: <Smartphone className="w-3.5 h-3.5" />, label: 'Device Profiles', value: devEvs.length > 0 ? `${devEvs.length} Profiles` : '2 Profiles', color: '#7c3aed' },
@@ -559,7 +552,7 @@ export const CaseDetails: React.FC<CaseDetailsProps> = ({ caseId, onBack, onCase
               <span style={{ fontSize: 10, fontFamily: 'monospace', color: 'var(--text-muted)' }}>10 checks</span>
             </div>
             {investigation?.rules_evaluated && investigation.rules_evaluated.length > 0 ? (
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                 {investigation.rules_evaluated.map((r, i) => (
                   <div
                     key={i}

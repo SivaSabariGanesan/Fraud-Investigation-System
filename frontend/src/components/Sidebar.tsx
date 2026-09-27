@@ -8,6 +8,8 @@ interface SidebarProps {
   onNavigateLanding: () => void;
   onNavigateDetails: (caseId?: string) => void;
   selectedCaseId: string | null;
+  isMobile?: boolean;
+  onCloseMobile?: () => void;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
@@ -17,16 +19,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onNavigateLanding,
   onNavigateDetails,
   selectedCaseId,
+  isMobile = false,
+  onCloseMobile,
 }) => {
-  return (
-    <aside
-      className="w-56 shrink-0 hidden md:flex flex-col justify-between select-none"
-      style={{
-        background: 'var(--bg-base)',
-        borderRight: '1px solid var(--border-default)',
-        padding: '16px 0',
-      }}
-    >
+  const handleNav = (navFn: () => void) => {
+    navFn();
+    if (isMobile && onCloseMobile) {
+      onCloseMobile();
+    }
+  };
+
+  const content = (
+    <div className="flex flex-col justify-between h-full py-4 select-none">
       <div className="flex flex-col gap-6">
         {/* Navigation */}
         <div>
@@ -36,19 +40,19 @@ export const Sidebar: React.FC<SidebarProps> = ({
               icon={<LayoutDashboard className="w-3.5 h-3.5" />}
               label="Overview"
               active={activeTab === 'dashboard'}
-              onClick={onNavigateDashboard}
+              onClick={() => handleNav(onNavigateDashboard)}
             />
             <NavItem
               icon={<ShieldCheck className="w-3.5 h-3.5" />}
               label="Cases Directory"
               active={activeTab === 'cases'}
-              onClick={onNavigateCases}
+              onClick={() => handleNav(onNavigateCases)}
             />
             <NavItem
               icon={<Layers className="w-3.5 h-3.5" />}
               label="System Architecture"
               active={activeTab === 'landing'}
-              onClick={onNavigateLanding}
+              onClick={() => handleNav(onNavigateLanding)}
             />
           </nav>
         </div>
@@ -63,7 +67,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 {selectedCaseId}
               </p>
               <button
-                onClick={() => onNavigateDetails(selectedCaseId)}
+                onClick={() => handleNav(() => onNavigateDetails(selectedCaseId))}
                 className="btn w-full justify-center"
                 style={
                   activeTab === 'details'
@@ -102,6 +106,26 @@ export const Sidebar: React.FC<SidebarProps> = ({
       >
         Sentinel v1.2
       </div>
+    </div>
+  );
+
+  if (isMobile) {
+    return (
+      <div className="w-64 h-full bg-[var(--bg-base)]">
+        {content}
+      </div>
+    );
+  }
+
+  return (
+    <aside
+      className="w-56 shrink-0 hidden md:flex flex-col justify-between select-none"
+      style={{
+        background: 'var(--bg-base)',
+        borderRight: '1px solid var(--border-default)',
+      }}
+    >
+      {content}
     </aside>
   );
 };

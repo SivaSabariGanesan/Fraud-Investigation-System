@@ -537,7 +537,7 @@ const FraudGraphCanvas: React.FC<FraudGraphProps> = ({ caseId, onSelectTransacti
 
         {/* Selected Node Details Docked Side Panel */}
         {selectedNode && (
-          <div className="absolute right-3 top-3 bottom-3 w-80 bg-slate-900/95 text-slate-100 backdrop-blur border border-slate-800 rounded-lg shadow-xl p-3.5 overflow-y-auto z-20 flex flex-col text-xs">
+          <div className="absolute inset-x-2 bottom-2 max-h-[50%] sm:max-h-none sm:top-3 sm:bottom-3 sm:right-3 sm:left-auto sm:w-80 bg-slate-900/95 text-slate-100 backdrop-blur border border-slate-800 rounded-lg shadow-xl p-3.5 overflow-y-auto z-20 flex flex-col text-xs">
             <div className="flex items-center justify-between pb-2 border-b border-slate-800 mb-3">
               <div className="flex items-center gap-2">
                 {React.createElement(ENTITY_CONFIG[selectedNode.type]?.icon || Info, {

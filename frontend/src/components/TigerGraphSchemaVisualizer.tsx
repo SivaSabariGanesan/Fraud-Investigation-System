@@ -238,14 +238,14 @@ export const TigerGraphSchemaVisualizer: React.FC = () => {
       </div>
 
       {/* Main Canvas & Inspector Layout */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 320px', gap: 16 }}>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         
         {/* SVG Diagram Canvas */}
         <div
-          className="card"
+          className="card lg:col-span-8"
           style={{
             position: 'relative',
-            height: 540,
+            height: 480,
             background: '#0d1117',
             border: '1px solid #21262d',
             borderRadius: 12,
@@ -254,7 +254,11 @@ export const TigerGraphSchemaVisualizer: React.FC = () => {
           }}
         >
           {/* Interactive SVG Schema Graph Canvas */}
-          <svg style={{ position: 'absolute', width: '100%', height: '100%' }}>
+          <svg
+            viewBox="0 0 900 450"
+            preserveAspectRatio="xMidYMid meet"
+            style={{ width: '100%', height: '100%' }}
+          >
             <defs>
               <pattern id="tg-grid" width="30" height="30" patternUnits="userSpaceOnUse">
                 <path d="M 30 0 L 0 0 0 30" fill="none" stroke="rgba(255, 255, 255, 0.03)" strokeWidth="1" />
@@ -407,7 +411,7 @@ export const TigerGraphSchemaVisualizer: React.FC = () => {
 
         {/* Selected Vertex Inspector Panel */}
         <div
-          className="card"
+          className="card lg:col-span-4"
           style={{
             padding: 18,
             display: 'flex',

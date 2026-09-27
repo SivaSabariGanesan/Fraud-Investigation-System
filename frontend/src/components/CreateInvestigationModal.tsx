@@ -125,6 +125,7 @@ export const CreateInvestigationModal: React.FC<CreateInvestigationModalProps> =
           position: 'relative',
           width: '100%',
           maxWidth: 560,
+          maxHeight: '90vh',
           background: 'var(--bg-surface)',
           border: '1px solid var(--border-strong)',
           borderRadius: 8,
@@ -163,7 +164,7 @@ export const CreateInvestigationModal: React.FC<CreateInvestigationModalProps> =
         </div>
 
         {/* Body Form */}
-        <form onSubmit={handleSubmit} style={{ padding: 20, display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <form onSubmit={handleSubmit} style={{ padding: 20, display: 'flex', flexDirection: 'column', gap: 14, overflowY: 'auto' }}>
           {error && (
             <div
               style={{
@@ -183,7 +184,7 @@ export const CreateInvestigationModal: React.FC<CreateInvestigationModalProps> =
             </div>
           )}
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label style={labelStyle}>
                 Case ID <span style={{ color: 'var(--danger-text)' }}>*</span>
@@ -212,7 +213,7 @@ export const CreateInvestigationModal: React.FC<CreateInvestigationModalProps> =
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label style={labelStyle}>
                 Transaction ID <span style={{ color: 'var(--danger-text)' }}>*</span>

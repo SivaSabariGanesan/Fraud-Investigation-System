@@ -40,7 +40,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
 
       {/* Operations Overview Header */}
-      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 }}>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 style={{ margin: 0, fontSize: 18, fontWeight: 600, color: 'var(--text-primary)', letterSpacing: '-0.01em' }}>
             Operations Overview
@@ -49,7 +49,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             Real-time fraud cases and agent investigation status
           </p>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
           {onRefresh && (
             <button className="btn btn-ghost" onClick={onRefresh} disabled={loading}>
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
@@ -94,7 +94,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
       )}
 
       {/* Stat cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 10 }}>
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3">
         <StatCard
           label="Total Cases"
           value={loading ? '—' : totalCases}

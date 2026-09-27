@@ -16,6 +16,7 @@ export function App() {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState<boolean>(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
 
   // Sync state with URL path
   const syncRouteWithState = () => {
@@ -89,9 +90,15 @@ export function App() {
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-base)', color: 'var(--text-primary)', display: 'flex', flexDirection: 'column' }}>
-      <Navbar onSearchCase={navigateToCaseDetails} onNavigateLanding={navigateToLanding} />
+      <Navbar
+        onSearchCase={navigateToCaseDetails}
+        onNavigateLanding={navigateToLanding}
+        isMobileMenuOpen={isMobileMenuOpen}
+        onToggleMobileMenu={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+      />
 
-      <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
+      <div style={{ display: 'flex', flex: 1, overflow: 'hidden', position: 'relative' }}>
+        {/* Desktop Sidebar */}
         <Sidebar
           activeTab={activeTab}
           onNavigateDashboard={navigateToDashboard}
@@ -101,7 +108,31 @@ export function App() {
           selectedCaseId={selectedCaseId}
         />
 
-        <main style={{ flex: 1, overflowY: 'auto', padding: '24px 28px', background: 'var(--bg-base)' }}>
+        {/* Mobile Drawer Overlay */}
+        {isMobileMenuOpen && (
+          <div className="md:hidden fixed inset-0 z-40 flex">
+            {/* Backdrop */}
+            <div
+              className="fixed inset-0 bg-black/60 backdrop-blur-sm"
+              onClick={() => setIsMobileMenuOpen(false)}
+            />
+            {/* Drawer */}
+            <div className="relative z-50 shadow-2xl h-full border-r border-[var(--border-default)]">
+              <Sidebar
+                activeTab={activeTab}
+                onNavigateDashboard={navigateToDashboard}
+                onNavigateCases={navigateToCases}
+                onNavigateLanding={navigateToLanding}
+                onNavigateDetails={(id) => navigateToCaseDetails(id || selectedCaseId || '')}
+                selectedCaseId={selectedCaseId}
+                isMobile
+                onCloseMobile={() => setIsMobileMenuOpen(false)}
+              />
+            </div>
+          </div>
+        )}
+
+        <main className="flex-1 overflow-y-auto px-3.5 py-4 sm:px-6 sm:py-6 md:px-7 md:py-6" style={{ background: 'var(--bg-base)' }}>
           <div style={{ maxWidth: 1280, margin: '0 auto' }}>
             {activeTab === 'landing' && (
               <Landing

@@ -94,7 +94,7 @@ export const Landing: React.FC<LandingProps> = ({ onNavigateDashboard, onNewInve
       </div>
 
       {/* Interactive Tabs */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, borderBottom: '1px solid var(--border-default)', paddingBottom: 10 }}>
+      <div className="tab-nav flex items-center gap-2 pb-2 border-b border-[var(--border-default)]">
         <button
           onClick={() => setActiveTab('schema')}
           style={{

@@ -59,7 +59,7 @@ export const Cases: React.FC<CasesProps> = ({
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
 
       {/* Header */}
-      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 }}>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 style={{ margin: 0, fontSize: 18, fontWeight: 600, color: 'var(--text-primary)', letterSpacing: '-0.01em' }}>
             Cases Directory
@@ -68,7 +68,7 @@ export const Cases: React.FC<CasesProps> = ({
             {filtered.length} of {cases.length} cases shown
           </p>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
           <button className="btn btn-ghost" onClick={onRefresh} disabled={loading}>
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             Refresh
@@ -110,17 +110,10 @@ export const Cases: React.FC<CasesProps> = ({
 
       {/* Filter bar */}
       <div
-        className="card"
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          gap: 10,
-          padding: '10px 14px',
-        }}
+        className="card flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-2.5 sm:p-3.5"
       >
         {/* Search */}
-        <div style={{ position: 'relative', flex: '1 1 200px', minWidth: 180 }}>
+        <div style={{ position: 'relative', flex: '1 1 200px', minWidth: 180, width: '100%' }}>
           <Search
             className="w-3 h-3"
             style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', pointerEvents: 'none' }}
@@ -136,12 +129,12 @@ export const Cases: React.FC<CasesProps> = ({
         </div>
 
         {/* Divider */}
-        <div style={{ width: 1, height: 24, background: 'var(--border-default)', flexShrink: 0 }} />
+        <div className="hidden sm:block" style={{ width: 1, height: 24, background: 'var(--border-default)', flexShrink: 0 }} />
 
         {/* Filters */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', width: '100%', justifyContent: 'flex-start' }} className="sm:w-auto">
           <SlidersHorizontal className="w-3 h-3" style={{ color: 'var(--text-muted)', flexShrink: 0 }} />
-          <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} style={selectStyle}>
+          <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} style={selectStyle} className="flex-1 sm:flex-none">
             <option value="ALL">All Statuses</option>
             <option value="UNDER_INVESTIGATION">Under Investigation</option>
             <option value="VERIFICATION_PENDING">Verification Pending</option>
@@ -150,7 +143,7 @@ export const Cases: React.FC<CasesProps> = ({
             <option value="CLEARED">Cleared</option>
             <option value="NEEDS_REVIEW">Needs Review</option>
           </select>
-          <select value={verdictFilter} onChange={(e) => setVerdictFilter(e.target.value)} style={selectStyle}>
+          <select value={verdictFilter} onChange={(e) => setVerdictFilter(e.target.value)} style={selectStyle} className="flex-1 sm:flex-none">
             <option value="ALL">All Verdicts</option>
             <option value="APPROVED">Approved</option>
             <option value="DECLINED">Declined</option>
